@@ -6,8 +6,8 @@ import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
-import MathLevel from "./MathLevel";
-import TechSkills from "./TechSkills";
+import TechSkillsSphere from "./TechSkillsSphere";
+
 export function Skills() {
   const { language } = useContext(LanguageContext);
   const [ref, isVisible] = useIntersectionObserver();
@@ -19,11 +19,10 @@ export function Skills() {
       >
         {language === "spanish" ? "Habilidades" : "Skills"}
       </h2>
-      <div className="grid gap-6 max-w-[800px] grid-cols-1 md:grid-cols-2 grid-row-6 md:grid-row-3 mx-auto w-fit">
+      <div className="grid gap-6 max-w-[800px] grid-cols-1 md:grid-cols-2 mx-auto w-[calc(100vw-2rem)] sm:w-full">
         <EnglishLevel language={language} />
         <SoftSkills />
-        <MathLevel language={language} />
-        <TechSkills />
+        <TechSkillsSphere language={language} />
       </div>
     </section>
   );

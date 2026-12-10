@@ -1,12 +1,21 @@
+const TECH_LABELS = {
+  nextjs: "next.js",
+  "react-native": "React Native",
+  pytorch: "PyTorch",
+  python: "Python",
+  transformers: "Transformers",
+  expo: "Expo",
+  sqlite: "SQLite",
+};
+
 export function IconContainer({ projectIcon = false, children, name }) {
+  const displayName = TECH_LABELS[name] || name;
   return (
     <div
       className={`${name} ${projectIcon ? "project-icon-container" : "icon-container"}`}
     >
       {children /*SVG aqui*/}
-      <h3 className="first-letter:uppercase">
-        {name === "nextjs" ? "next.js" : name}
-      </h3>
+      <h3 className="first-letter:uppercase">{displayName}</h3>
     </div>
   );
 }
@@ -148,3 +157,88 @@ export const TypescriptSvg = ({ className = "tech-icon", fillColor }) => {
     </svg>
   );
 };
+
+export function PythonSvg({ className = "tech-icon" }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.346-3.403h5.766s3.24.052 3.24-3.135V3.195S18.28 0 11.914 0zM8.708 1.85a1.046 1.046 0 1 1 0 2.092 1.046 1.046 0 0 1 0-2.092z" />
+      <path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.346 3.403H9.455s-3.24-.052-3.24 3.135v5.329S5.72 24 12.086 24zm3.206-1.85a1.046 1.046 0 1 1 0-2.092 1.046 1.046 0 0 1 0 2.092z" />
+    </svg>
+  );
+}
+
+export function PyTorchSvg({ className = "tech-icon" }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M12.005 0L4.952 7.053a9.865 9.865 0 0 0 0 13.997 9.866 9.866 0 0 0 13.996 0c3.896-3.897 3.896-10.1 0-13.997l-1.749 1.749c2.922 2.922 2.922 7.577 0 10.499-2.923 2.922-7.578 2.922-10.5 0-2.922-2.922-2.922-7.577 0-10.499l5.306-5.306V0zm3.749 3.749a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z" />
+    </svg>
+  );
+}
+
+export function TransformersSvg({ className = "tech-icon" }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="5" cy="6" r="2" fill="currentColor" />
+      <circle cx="5" cy="12" r="2" fill="currentColor" />
+      <circle cx="5" cy="18" r="2" fill="currentColor" />
+      <circle cx="19" cy="8" r="2" fill="currentColor" />
+      <circle cx="19" cy="16" r="2" fill="currentColor" />
+      <path d="M7 6l10 2M7 6l10 10M7 12l10-4M7 12l10 4M7 18l10-10M7 18l10-2" />
+    </svg>
+  );
+}
+
+export function ReactNativeSvg({ className = "tech-icon" }) {
+  return <ReactSvg className={className} />;
+}
+
+export function ExpoSvg({ className = "tech-icon" }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M10.742 3.437c.59-1.01 1.926-1.01 2.516 0l8.42 14.374c.546.93-.125 2.104-1.204 2.104h-2.164c-.605 0-1.158-.342-1.425-.885l-3.997-8.105c-.355-.72-1.421-.72-1.776 0L7.115 19.03a1.588 1.588 0 0 1-1.425.885H3.526c-1.08 0-1.75-1.174-1.204-2.104z" />
+    </svg>
+  );
+}
+
+export function SqliteSvg({ className = "tech-icon" }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+      <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+    </svg>
+  );
+}

@@ -8,11 +8,17 @@ import {
   TailwindSvg,
   TypescriptSvg,
   NextSvg,
+  PythonSvg,
+  PyTorchSvg,
+  TransformersSvg,
+  ReactNativeSvg,
+  ExpoSvg,
+  SqliteSvg,
 } from "./Icons";
-import { FaCode } from "react-icons/fa";
+import Image from "next/image";
+import { Box } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "./context/LanguageContext";
-import { FiCodesandbox } from "react-icons/fi";
 import { useIntersectionObserver } from "./hooks/useIntersectionObserver";
 
 const ICONS = {
@@ -23,6 +29,12 @@ const ICONS = {
   tailwind: <TailwindSvg />,
   typescript: <TypescriptSvg fillColor="#fff" />,
   nextjs: <NextSvg />,
+  python: <PythonSvg />,
+  pytorch: <PyTorchSvg />,
+  transformers: <TransformersSvg />,
+  "react-native": <ReactNativeSvg />,
+  expo: <ExpoSvg />,
+  sqlite: <SqliteSvg />,
 };
 function getTagStyles(color) {
   return {
@@ -75,24 +87,25 @@ export function Projects({ projects }) {
                 
                 `}
             >
-              <picture className="projects-picture min-h-50 w-full h-40 overflow-hidden">
-                <img
-                  loading="lazy"
-                  className="project-img size-full object-cover"
+              <div className="projects-picture relative min-h-50 w-full h-40 overflow-hidden">
+                <Image
                   src={image}
-                  alt={`imagen de la página de ${
-                    title + " " + language === "spanish"
-                      ? projectDescription
-                      : projectDescriptionEn
-                  }`}
+                  alt={
+                    language === "spanish"
+                      ? `Imagen de la página de ${title}: ${projectDescription}`
+                      : `Image of ${title} page: ${projectDescriptionEn}`
+                  }
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="project-img object-cover"
                 />
-              </picture>
+              </div>
               <div className="flex justify-between p-4 h-full ">
                 <div className="project-text">
                   <div>
                     <a
                       href={pageLink}
-                      rel="noopener"
+                      rel="noopener noreferrer"
                       target="_blank"
                       className="hover:text-sky-400 my-8 text-sky-700 underline text-3xl font-semibold"
                     >
@@ -114,9 +127,26 @@ export function Projects({ projects }) {
                       })}
                     </div>
                     <p className="text-slate-800 pt-4">
-                      {language === "spanish"
+                      {(language === "spanish"
                         ? projectDescription
-                        : projectDescriptionEn}
+                        : projectDescriptionEn
+                      )
+                        .split("@samuel_nelo.py")
+                        .map((part, idx, arr) => (
+                          <span key={idx}>
+                            {part}
+                            {idx < arr.length - 1 && (
+                              <a
+                                href="https://www.instagram.com/samuel_nelo.py/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sky-700 font-semibold underline hover:text-sky-500"
+                              >
+                                @samuel_nelo.py
+                              </a>
+                            )}
+                          </span>
+                        ))}
                     </p>
                     <p className="text-[.9rem] my-4 text-slate-600">
                       {language === "spanish"
@@ -131,7 +161,7 @@ export function Projects({ projects }) {
                           ? "Tecnologías"
                           : "Technologies"}
                       </h2>
-                      <FiCodesandbox className="text-gray-900" />
+                      <Box className="text-gray-900" size={20} />
                     </div>
                     <div className="skills-container">
                       {technologies.map((tech, i) => {
@@ -152,7 +182,7 @@ export function Projects({ projects }) {
                         <a
                           className="ml-1 text-teal-950 underline font-bold"
                           href={codeSource}
-                          rel="noopener"
+                          rel="noopener noreferrer"
                           target="_blank"
                         >
                           {language === "spanish"

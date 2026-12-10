@@ -12,7 +12,9 @@ import React from "react";
 import { useGLTF } from "@react-three/drei";
 
 export function Model(props) {
-  const { nodes, materials } = useGLTF("/models/gaming_laptop.glb");
+  const { nodes, materials } = useGLTF(
+    "/models/gaming_laptop-transformed.glb",
+  );
   return (
     <group {...props} dispose={null}>
       <mesh
@@ -45,4 +47,4 @@ export function Model(props) {
   );
 }
 
-useGLTF.preload("/models/gaming_laptop.glb");
+useGLTF.preload("/models/gaming_laptop-transformed.glb");

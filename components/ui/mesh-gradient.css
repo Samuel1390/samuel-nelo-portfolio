@@ -1,0 +1,60 @@
+@keyframes meshMove1 {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(12%, 14%, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(18%, 6%, 0) scale(0.94);
+  }
+  75% {
+    transform: translate3d(6%, -8%, 0) scale(1.04);
+  }
+}
+
+@keyframes meshMove2 {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-16%, 12%, 0) scale(1.1);
+  }
+  66% {
+    transform: translate3d(-8%, -10%, 0) scale(0.92);
+  }
+}
+
+@keyframes meshMove3 {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12%, -14%, 0) scale(1.12);
+  }
+}
+
+@keyframes meshMove4 {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(16%, -12%, 0) scale(0.92);
+  }
+  50% {
+    transform: translate3d(-12%, 16%, 0) scale(1.1);
+  }
+  75% {
+    transform: translate3d(-16%, -6%, 0) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-orb {
+    animation: none !important;
+  }
+}

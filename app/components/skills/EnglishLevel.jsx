@@ -6,7 +6,7 @@ const EnglishLevel = ({ language }) => {
   return (
     <Card
       ref={ref}
-      className={`skill row-span-2 py-4 ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
+      className={`skill h-full py-4 ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
     >
       <h2 className=" p-4  text-3xl font-bold">
         {language === "spanish"

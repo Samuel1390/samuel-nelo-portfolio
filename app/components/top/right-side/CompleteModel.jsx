@@ -5,10 +5,10 @@ import { Model as Gaming_laptop } from "../3d-furtniture/Gaming_laptop";
 import { Model as React_logo_circle } from "../3d-furtniture/React_logo_circle";
 import { Model as Rubiks_cube } from "../3d-furtniture/Rubiks_cube";
 const paths = {
-  javascript: "/models/javascript_logo.glb",
-  node: "/models/node.js_logo__3d_model.glb",
+  javascript: "/models/javascript_logo-transformed.glb",
+  node: "/models/node.js_logo__3d_model-transformed.glb",
   robotoFont: "/fonts/Roboto/Roboto_Regular.json",
-  rubiksCube: "/models/rubiks_cube.glb",
+  rubiksCube: "/models/rubiks_cube-transformed.glb",
 };
 
 function Model({ path, ...props }) {

@@ -1,61 +1,32 @@
 const projects = [
-  // {
-  //   title: "Oak Coffee",
-  //   image: oakCoffeeImage,
-  //   projectDescription:
-  //     "La mejor tienda de café en Caracas Valencia | Cafeteía, panadería y repostería.",
-  //   projectDescriptionEn:
-  //     "The best coffee shop in Caracas Valencia | Coffee shop, bakery, and pastry shop.",
-  //   typeDescription:
-  //     "Página personalizada y llamativa para aumentar alcance de la cafetería.",
-  //   typeDescriptionEn:
-  //     "Custom and attractive page to increase the coffee shop's reach.",
-  //   pageLink: "https://samuel1390.github.io/Oak-Coffee/",
-  //   codeSource: "https://github.com/Samuel1390/Oak-Coffee",
-  //   technologies: ["html", "css", "javascript"],
-  //   tags: {
-  //     tagsEn: [],
-  //     tagsEs: [],
-  //   },
-  // },
-  // {
-  //   title: "Snow contrast",
-  //   image: "/projects-imgs/project-snow-contrast.png",
-  //   projectDescription:
-  //     "Herramienta para desarrolladores frontend y diseñadores gráficos | Genera colores contrastados y observa los resultados en tiempo real con elementos comunmente vistos en páginas web.",
-  //   projectDescriptionEn:
-  //     "Tool for frontend developers and graphic designers | Generate contrasting colors and see the results in real-time with commonly seen web page elements.",
-  //   typeDescription: "Herramienta generadora de colores.",
-  //   typeDescriptionEn: "Color generator tool.",
-  //   pageLink: "https://samuel1390.github.io/Snow-contrast/",
-  //   codeSource: "https://github.com/Samuel1390/Snow-contrast",
-  //   technologies: ["html", "css", "javascript"],
-  //   tags: {
-  //     tagsEn: [],
-  //     tagsEs: [],
-  //   },
-  // },
   {
-    title: "Quick App",
-    image: "/projects-imgs/quick-app-opengraph-image.png",
+    title: "Kyle",
+    image: "/projects-imgs/kyle.webp",
     projectDescription:
-      "Mide el rendimiento de cualquier sitio web. Solo ingresa la url y obtendrás un diagnóstico detallado acerca de su rendimiento, la velocidad de carga y otros aspectos clave.",
+      "Modelo de lenguaje autorregresivo en español de ~209M de parámetros construido desde cero en PyTorch con arquitectura estilo GPT-2 modernizada (SwiGLU, Pre-LayerNorm y FlashAttention), especializado en psicología humana sobre 200M de tokens. Proceso documentado en mi Instagram @samuel_nelo.py.",
     projectDescriptionEn:
-      "Measure the performance of any website. Just enter the url and get a detailed diagnosis of its performance, loading speed and other key aspects.",
-    typeDescription: "Herramienta de análisis de rendimiento web.",
-    typeDescriptionEn: "Web performance analysis tool.",
-    pageLink: "https://quick-app-rosy.vercel.app",
-    codeSource: "https://github.com/Samuel1390/quick-app",
-    technologies: ["html", "css", "react", "tailwind", "next.js", "typescript"],
+      "Spanish autoregressive language model (~209M parameters) built from scratch in PyTorch using a modernized GPT-2 architecture (SwiGLU, Pre-LayerNorm, and FlashAttention), specialized in human psychology over 200M tokens. Process documented on my Instagram @samuel_nelo.py.",
+    typeDescription:
+      "LLM de autocompletado creado y entrenado desde cero sin APIs externas.",
+    typeDescriptionEn:
+      "Autocomplete LLM built and trained from scratch without external APIs.",
+    pageLink: "https://github.com/Samuel1390/kyle_gpt2like_transformer",
+    codeSource: "https://github.com/Samuel1390/kyle_gpt2like_transformer",
+    technologies: ["python", "pytorch", "transformers"],
     tags: {
-      tagsEn: [{ name: "Most recent app", color: "#ffeb33" }],
-      tagsEs: [{ name: "Página mas reciente", color: "#ffeb33" }],
+      tagsEn: [
+        { name: "Most recent project", color: "#ffeb33" },
+        { name: "AI from scratch", color: "#60a5fa" },
+      ],
+      tagsEs: [
+        { name: "Proyecto más reciente", color: "#ffeb33" },
+        { name: "IA desde cero", color: "#60a5fa" },
+      ],
     },
   },
   {
     title: "Snow animations",
-    image:
-      "https://github.com/Samuel1390/snow-animations/blob/main/public/og-image.png?raw=true",
+    image: "/projects-imgs/snow-animations-og.png",
     projectDescription:
       "Animaciones de CSS listas para usar, dale vida a tu aplicación con estas animaciones, copia-pega y disfruta.",
     projectDescriptionEn:
@@ -79,29 +50,27 @@ const projects = [
     },
   },
   {
-    // new project
-    title: "Snow games",
-    image: "/projects-imgs/snow-games.png",
+    title: "Snow Beats",
+    image: "/projects-imgs/snow-beats.png",
     projectDescription:
-      "Tienda online de videojuegos en formato dijital, de Playstation, Xbox, Nintendo switch y Steam",
+      "Aplicación de reproducción de música y multimedia local con tema oscuro, gestión de biblioteca, base de datos local y reproducción en segundo plano.",
     projectDescriptionEn:
-      "Ecommerce of dijital games on dijital format, Playstation, Xbox, Nintendo switch and Steam",
+      "Local music and multimedia player app with dark UI, media library management, local database storage, and background playback.",
     typeDescription:
-      "Tienda de juegos dijitales hecha con React con el framework Next.js.",
+      "App móvil y web de reproducción de audio construida con React Native, Expo y TypeScript.",
     typeDescriptionEn:
-      "Dijital game online store made with React + Next.js framework.",
-    pageLink: "https://snow-games-hacs.vercel.app",
-    codeSource: "https://github.com/Samuel1390/snow-games",
-    technologies: ["html", "css", "typescript", "react", "tailwind", "next.js"],
+      "Mobile and web audio player app built with React Native, Expo, and TypeScript.",
+    pageLink: "https://snow-beats.vercel.app/",
+    codeSource: "https://github.com/Samuel1390/snow-beats",
+    technologies: ["typescript", "react", "react-native", "expo", "sqlite"],
     tags: {
-      tagsEn: [],
-      tagsEs: [],
+      tagsEn: [{ name: "Mobile app", color: "#c084fc" }],
+      tagsEs: [{ name: "Aplicación móvil", color: "#c084fc" }],
     },
   },
   {
     title: "Segment",
-    image:
-      "https://github.com/Samuel1390/segment-ai/blob/main/public/segment-logo+label.jpg?raw=true",
+    image: "/projects-imgs/segment-logo.jpg",
     projectDescription:
       "Segment es un asistente de IA especializado en enseñar ciencias de la educación superior tales como computación, matemáticas, física, biología, ingeniería y química",
     projectDescriptionEn:
@@ -111,22 +80,14 @@ const projects = [
     typeDescriptionEn: "AI assistant that connects different language models.",
     pageLink: "https://segment-ai-pi.vercel.app",
     codeSource: "https://github.com/Samuel1390/segment-ai",
-    technologies: [
-      "html",
-      "css",
-      "typescript",
-      "react",
-      "tailwind",
-      "next.js",
-      "react",
-    ],
+    technologies: ["html", "css", "typescript", "react", "tailwind", "next.js"],
     tags: {
       tagsEn: [
         { name: "Most recent app", color: "#ffeb33" },
         { name: "App with AI integration", color: "#60a5fa" },
       ],
       tagsEs: [
-        { name: "Página mas reciente", color: "#ffeb33" },
+        { name: "Página más reciente", color: "#ffeb33" },
         { name: "Aplicación con IA integrada", color: "#60a5fa" },
       ],
     },

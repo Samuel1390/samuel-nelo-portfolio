@@ -1,11 +1,29 @@
-import React from "react";
+"use client";
+import React, { useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
-import useWindowResize from "../hooks/useWindowResize";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
-import { Canvas } from "@react-three/fiber";
-import MechanicalKeyBoard from "./Mechanical_keyboard";
-import { Spinner } from "../top/right-side/GameRoom3D";
+
+const AchievementsCanvas = dynamic(() => import("./AchievementsCanvas"), {
+  ssr: false,
+});
+
+const DESKTOP_MEDIA_QUERY = "(min-width: 890px)";
+
+function subscribeDesktop(callback) {
+  const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+function getDesktopServerSnapshot() {
+  return false;
+}
 const TEXTS = {
   spanish: {
     title: "Logros",
@@ -29,34 +47,34 @@ const TEXTS = {
         modelos de IA.
       </>
     ),
-    threejs: (
+    kyle: (
       <>
-        Mi curiosidad me llevó a explorar la librería{" "}
+        Mi curiosidad por saber cómo funcionaba la inteligencia artificial por
+        dentro y mi adicción a la alta complejidad me llevaron a estudiar
+        Machine Learning e intentar crear mi propio LLM. Después de haber
+        visitado documentaciones, ver cómo se crea una red neuronal, hacer
+        diagramas y procesos matemáticos en papel y haber leído una gran
+        variedad de papers, diseñé una arquitectura, la programé y la entrené:
+        es una IA de autocompletado al estilo GPT-2, y el proceso desde el día
+        uno está documentado en el{" "}
         <a
-          href="https://threejs.org"
+          href="https://github.com/Samuel1390/kyle_gpt2like_transformer"
+          target="_blank"
+          rel="noopener noreferrer"
           className="pointer-events-auto text-sky-400 font-bold hover:underline"
         >
-          Three.js
-        </a>
-        . Esta joya te permite crear gráficos 3D en el navegador, abarcando
-        desde formas geométricas simples hasta modelos complejos. ¿El problema?,
-        implementar modelos 3D en páginas web es costoso y requiere mucha
-        potencia de cómputo. Quise implementar una habitación en mi página, pero
-        cuando lo logré me di cuenta de que era demasiado lento. ¿Qué hice?, me
-        dispuse a investigar y estudiar cómo optimizar estos modelos. Aprendí a
-        comprimir archivos .glb usando Draco, a usar frameloop para renderizar
-        los modelos solo cuando hay cambios en la pantalla, a generar
-        componentes de React con los modelos comprimidos y a reducir el número
-        de segmentos. Gracias a esto, logré implementar la habitación 3D
-        reduciendo el tiempo de carga de 5.7s a menos de 2 segundos, con una
-        disminución en la calidad casi imperceptible.{" "}
+          repositorio
+        </a>{" "}
+        y en mi Instagram{" "}
         <a
-          href="#top"
+          href="https://www.instagram.com/samuel_nelo.py/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="pointer-events-auto text-sky-400 font-bold hover:underline"
         >
-          Seguro ya la habrás visto si estás visitando mi página desde un
-          monitor.
+          @samuel_nelo.py
         </a>
+        .
       </>
     ),
   },
@@ -81,33 +99,33 @@ const TEXTS = {
         lightweight custom SDK for AI models.
       </>
     ),
-    threejs: (
+    kyle: (
       <>
-        Curiosity drove me to explore{" "}
+        My curiosity to understand how artificial intelligence works under the
+        hood and my passion for high-complexity challenges led me to study
+        Machine Learning and build my own LLM. After diving into documentation,
+        learning how neural networks are built, working through diagrams and
+        math on paper, and reading a wide variety of research papers, I
+        designed an architecture, coded it, and trained a GPT-2-style
+        autocomplete AI. The entire journey from day one is documented in the{" "}
         <a
-          href="https://threejs.org"
+          href="https://github.com/Samuel1390/kyle_gpt2like_transformer"
+          target="_blank"
+          rel="noopener noreferrer"
           className="pointer-events-auto text-sky-400 font-bold hover:underline"
         >
-          Three.js
-        </a>
-        , a powerful library for rendering 3D graphics directly in the browser,
-        from simple geometries to complex environments. However,
-        production-ready 3D web graphics are expensive and resource-intensive. I
-        initially built a 3D room for my portfolio, but the initial setup ran
-        into severe performance issues. To fix it, I researched optimization
-        strategies: compressing `.glb` files using Draco, leveraging conditional
-        `frameloop` execution to render frames only during active user
-        interaction, generating optimized React components from raw assets, and
-        lowering segment counts. As a result, I cut down the 3D room's loading
-        time from 5.7 seconds to under 2 seconds, achieving a near-unnoticeable
-        impact on visual fidelity.{" "}
+          repository
+        </a>{" "}
+        and on my Instagram{" "}
         <a
-          href="#top"
+          href="https://www.instagram.com/samuel_nelo.py/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="pointer-events-auto text-sky-400 font-bold hover:underline"
         >
-          You have probably already interacted with it if you are viewing this
-          page on a desktop.
+          @samuel_nelo.py
         </a>
+        .
       </>
     ),
   },
@@ -133,16 +151,18 @@ const Achievements = ({ language, className = "", ...props }) => {
             : TEXTS.english.segment}
         </p>
         <p className="px-3 mt-3">
-          {language === "spanish"
-            ? TEXTS.spanish.threejs
-            : TEXTS.english.threejs}
+          {language === "spanish" ? TEXTS.spanish.kyle : TEXTS.english.kyle}
         </p>
       </article>
     </div>
   );
 };
 const AchievementsDesktop = ({ language }) => {
-  const { width } = useWindowResize();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot,
+  );
   const [refAchievements, refAchievementsIsVisible] = useIntersectionObserver({
     threshold: 0,
   });
@@ -152,23 +172,16 @@ const AchievementsDesktop = ({ language }) => {
       ref={refAchievements}
       className="grid grid-cols-1 relative overflow-hidden"
     >
-      {width >= 890 && refAchievementsIsVisible ? (
+      {isDesktop && refAchievementsIsVisible ? (
         <div className="relative w-full h-full">
-          <React.Suspense fallback={<Spinner />}>
-            <Canvas
-              onClick={() => setCanvasActive(true)}
-              onPointerLeave={async () =>
-                setTimeout(() => {
-                  setCanvasActive(false);
-                }, 1000)
-              }
-              className="absolute inset-0 max-h-[700px]"
-            >
-              <ambientLight intensity={1} />
-              <directionalLight position={[10, 10, 10]} />
-              <MechanicalKeyBoard scale={10} />
-            </Canvas>
-          </React.Suspense>
+          <AchievementsCanvas
+            onClick={() => setCanvasActive(true)}
+            onPointerLeave={async () =>
+              setTimeout(() => {
+                setCanvasActive(false);
+              }, 1000)
+            }
+          />
           <div className="absolute z-50 right-0 max-w-[50%] text-white pointer-events-none top-20">
             <Achievements
               language={language}
@@ -180,7 +193,7 @@ const AchievementsDesktop = ({ language }) => {
         </div>
       ) : (
         <div className="w-full flex items-center justify-center">
-          <Achievements className="pr-3 mx-2 max-w-lg" />
+          <Achievements language={language} className="pr-3 mx-2 max-w-lg" />
         </div>
       )}
     </section>

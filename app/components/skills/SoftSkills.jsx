@@ -2,14 +2,9 @@
 import React from "react";
 import { useContext } from "react";
 import { LanguageContext } from "../context/LanguageContext";
-import { IoMicSharp } from "react-icons/io5";
-import { VscDebug } from "react-icons/vsc";
-import { MdLanguage } from "react-icons/md";
-import { RiLightbulbFlashLine } from "react-icons/ri";
+import { Mic, Bug, Languages, Lightbulb, Sigma } from "lucide-react";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import Card from "./Card";
-
-import { TbMathIntegral } from "react-icons/tb";
 
 const SoftSkills = () => {
   const [ref, isVisible] = useIntersectionObserver({ threshold: 0.2 });
@@ -18,7 +13,7 @@ const SoftSkills = () => {
   return (
     <Card
       ref={ref}
-      className={`skill ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
+      className={`skill h-full flex flex-col justify-between ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
     >
       <h2 className="subtitle">
         {language === "spanish"
@@ -28,7 +23,7 @@ const SoftSkills = () => {
       <div className="skills-container">
         <div className="skills-container">
           <div className="icon-container soft-skill">
-            <IoMicSharp size={26} />
+            <Mic size={26} />
             <h3>
               {language === "spanish"
                 ? "Oratoria y comunicación efectiva"
@@ -36,7 +31,7 @@ const SoftSkills = () => {
             </h3>
           </div>
           <div className="icon-container soft-skill ">
-            <MdLanguage size={26} />
+            <Languages size={26} />
             <h3>
               {language === "spanish"
                 ? "Inglés (intermedio)"
@@ -44,7 +39,7 @@ const SoftSkills = () => {
             </h3>
           </div>
           <div className="icon-container soft-skill">
-            <VscDebug size={26} />
+            <Bug size={26} />
             <h3>
               {language === "spanish"
                 ? "resolución de problemas"
@@ -52,7 +47,7 @@ const SoftSkills = () => {
             </h3>
           </div>
           <div className="icon-container soft-skill">
-            <RiLightbulbFlashLine size={26} />
+            <Lightbulb size={26} />
             <h3>
               {language === "spanish"
                 ? "Creatividad e innovación"
@@ -60,11 +55,9 @@ const SoftSkills = () => {
             </h3>
           </div>
           <div className="icon-container soft-skill">
-            <TbMathIntegral size={26} />
+            <Sigma size={26} />
             <h3>
-              {language === "spanish"
-                ? "Cálculo diferencial e integral"
-                : "Differential and integral calculus"}
+              {language === "spanish" ? "Matemáticas" : "Mathematics"}
             </h3>
           </div>
         </div>

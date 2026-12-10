@@ -41,7 +41,7 @@ function QuickLinks() {
             <a
               key={link.TITLE_EN}
               target={link.HREF_EN ? "_blank" : undefined}
-              rel="noopener"
+              rel={link.HREF_EN ? "noopener noreferrer" : undefined}
               className={`grid-link font-jost animate-fade-in-left`}
               htmlFor={`${link.TITLE_EN.toLowerCase().replace(" ", "-")}-section`}
               /*Dependiendo del idioma da un link a un cv distinto*/

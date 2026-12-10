@@ -13,7 +13,7 @@ import { useGLTF } from "@react-three/drei";
 
 export function Model(props) {
   const { nodes, materials } = useGLTF(
-    "/models/react_logo_circle.glb",
+    "/models/react_logo_circle-transformed.glb",
   );
   return (
     <group {...props} dispose={null}>
@@ -35,4 +35,4 @@ export function Model(props) {
   );
 }
 
-useGLTF.preload("/models/react_logo_circle.glb");
+useGLTF.preload("/models/react_logo_circle-transformed.glb");

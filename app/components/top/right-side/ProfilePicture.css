@@ -48,12 +48,12 @@
   z-index: 200;
 }
 .container {
-  background-image: url(/profile-pictures-imgs/img-portfolio-660x880.png);
+  background-image: url(/profile-pictures-imgs/img-portfolio-660x880.webp);
   border-radius: 100%;
   outline: 1px solid var(--light-color);
 }
 .layer {
-  background-image: url(/profile-pictures-imgs/img-portfolio-no-bg-660x880.png);
+  background-image: url(/profile-pictures-imgs/img-portfolio-no-bg-660x880.webp);
 }
 .react-logo {
   position: absolute;

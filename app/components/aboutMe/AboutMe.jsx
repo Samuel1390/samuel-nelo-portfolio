@@ -1,28 +1,26 @@
 "use client";
-import { FaGraduationCap } from "react-icons/fa6";
-import { TbTargetArrow } from "react-icons/tb";
-import { IoPerson } from "react-icons/io5";
+import { GraduationCap, Target, User } from "lucide-react";
 import { LanguageContext } from "../context/LanguageContext";
 import AchievementsDesktop from "./Achivements";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import AIWorkflow from "./AiWorkflow";
 import Image from "next/image";
 
 import "./AboutMe.css";
 const paragraphs = {
   EsAboutMe:
-    "Desarrollador Front-End apasionado por crear experiencias digitales que combinen funcionalidad y diseño. Mi viaje en la programación comenzó con curiosidad y se transformó en una dedicación constante por aprender y mejorar cada día.",
+    "Soy un AI & Front-End Engineer enfocado en construir productos digitales donde la ingeniería de interfaces se encuentra con la inteligencia artificial. Tras consolidar una base sólida en desarrollo web moderno, mi curiosidad por entender cómo funcionan los sistemas complejos desde adentro me llevó al Machine Learning: no me conformo con conectar APIs, sino que estudio la matemática, la arquitectura y el código que hacen posible a los modelos.",
   EnAboutMe:
-    "Passionate Front-End Developer dedicated to crafting digital experiences that blend functionality and design. My programming journey started with curiosity and has evolved into a steadfast commitment to learning and improving every day.",
+    "I'm an AI & Front-End Engineer focused on building digital products where modern interface engineering meets artificial intelligence. After building a strong foundation in web development, my curiosity to understand complex systems from the inside out led me into Machine Learning—I don't just wire up APIs; I study the math, architectures, and code that power the models.",
   EsFormation:
-    "Combino estudios formales en la Universidad de Carabobo con aprendizaje autodidacta continuo. Me especializo en tecnologías web fundamentales (HTML5, CSS3, JavaScript ES6+) y actualmente afino mis habilidades en React. Aprendo tanto de documentación oficial como de referentes de la comunidad hispanohablante.",
+    "Combino mi formación universitaria en la Universidad de Carabobo en Ciencias de la Computación con un aprendizaje autodidacta riguroso basado en documentación oficial y papers. Mi stack abarca tecnologías orientadas al frontend y al aprendizaje automático.",
   EnFormation:
-    "I combine formal studies at the University of Carabobo with continuous self-learning. I specialize in fundamental web technologies (HTML5, CSS3, JavaScript ES6+) and am currently honing my skills in React. I learn from both official documentation and references from the Spanish-speaking community.",
+    "I combine my university studies in Computer Science at the University of Carabobo with rigorous self-learning based on official documentation and research papers. My stack spans technologies focused on front-end development and machine learning.",
   EsObjectives:
-    "Mis reglas de oro en el desarrollo se basan en tres pilares: escribir código mantenible y eficiente, crear interfaces intuitivas con excelente rendimiento, y colaborar en equipos para construir proyectos más grandes. Busco siempre el equilibrio entre estética y funcionalidad.",
+    "Busco integrarme a equipos donde pueda aportar valor inmediato creando interfaces rápidas, mantenibles y orientadas al usuario, mientras contribuyo e impulso soluciones de IA aplicada. Mi meta es unir lo mejor del desarrollo de producto web con la ingeniería de Machine Learning para construir software útil, escalable y técnicamente sólido.",
   EnObjectives:
-    "My golden rules in development are based on three pillars: writing maintainable and efficient code, creating intuitive interfaces with excellent performance, and collaborating in teams to build larger projects. I always seek the balance between aesthetics and functionality.",
+    "I'm looking to join teams where I can deliver immediate value building fast, maintainable, user-centric interfaces while contributing to applied AI solutions. My goal is to bridge web product engineering and Machine Learning to build useful, scalable, and technically sound software.",
 };
 
 export function AboutMe() {
@@ -33,7 +31,6 @@ export function AboutMe() {
     threshold: 0.2,
   });
   const { language } = useContext(LanguageContext);
-  const [canvasActive, setCanvasActive] = useState(false);
   return (
     <section>
       <h2
@@ -50,14 +47,14 @@ export function AboutMe() {
     place-content-center p-0
     flex justify-center ${containerIsVisible ? "animate-fade-in-up" : "opacity-0"} `}
       >
-        <div className="about-section border border-solid border-neutral-50 flex grow-{1} font-lato bg-(--dark-color3) h-full">
+        <div className="about-section border border-solid border-neutral-50 flex grow-{1} font-lato bg-radial from-black to-gray-900 shadow-neutral-900/60 h-full">
           <section className="about-me-section">
             <div className="about-text-container max-w-120 p-10 text-center">
               <div className="icon-div">
                 <h2 className="subtitle">
                   {language === "spanish" ? "Acerca de mí" : "About Me"}
                 </h2>
-                <IoPerson size={28} />
+                <User size={28} />
               </div>
               <p className="text">
                 {language === "spanish"
@@ -68,7 +65,7 @@ export function AboutMe() {
                 <h2 className="subtitle">
                   {language === "spanish" ? "Formación" : "Formation"}
                 </h2>
-                <FaGraduationCap size={28} />
+                <GraduationCap size={28} />
               </div>
               <p className="text">
                 {language === "spanish"
@@ -79,7 +76,7 @@ export function AboutMe() {
                 <h2 className="subtitle">
                   {language === "spanish" ? "Objetivos" : "Objectives"}
                 </h2>
-                <TbTargetArrow size={28} />
+                <Target size={28} />
               </div>
               <p className="text">
                 {language === "spanish"
@@ -97,7 +94,6 @@ export function AboutMe() {
                 height={400}
                 className="about-me-img hidden sm:block object-cover overflow-hidden"
               />
-              *
             </div>
           </section>
         </div>
@@ -109,13 +105,11 @@ export function AboutMe() {
       <AchievementsDesktop language={language} />
       {/* Boton  para subir al hero(top-section)*/}
       <section className="btn-container">
-        <button className="btn">
-          <a href="#top-section" className="font-jost">
-            {language === "spanish"
-              ? "Ir a la sección principal"
-              : "Go to the main section"}
-          </a>
-        </button>
+        <a href="#top-section" className="btn font-jost">
+          {language === "spanish"
+            ? "Ir a la sección principal"
+            : "Go to the main section"}
+        </a>
       </section>
     </section>
   );

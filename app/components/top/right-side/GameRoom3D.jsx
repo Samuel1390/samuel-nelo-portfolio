@@ -1,9 +1,10 @@
 "use client";
 import "../../../globals.css";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Html } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { Suspense } from "react";
 import CompleteModel from "./CompleteModel";
+import { Spinner } from "../../shared/Spinner3D";
 
 const GameRoom3D = ({ language }) => {
   return (
@@ -44,31 +45,6 @@ const GameRoom3D = ({ language }) => {
         </div>
       </div>
     </>
-  );
-};
-
-export const Spinner = ({
-  text = "",
-  className = "w-10 h-10 border-blue-500",
-}) => {
-  return (
-    <Html
-      center
-      className="flex absolute justify-center flex-col items-center gap-5 min-h-[100px]"
-    >
-      <span className="text-lg whitespace-nowrap">{text}</span>
-      <div
-        className={`
-          ${className} 
-          border-4 
-          
-          border-gray-200 
-          border-t-transparent 
-          rounded-full 
-          animate-spin
-          `}
-      />
-    </Html>
   );
 };
 

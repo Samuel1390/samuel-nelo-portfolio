@@ -1,17 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export function useIntersectionObserver(options = { threshold: 0.2 }) {
+export function useIntersectionObserver(options = {}) {
+  const { threshold = 0.2, root = null, rootMargin = "0px" } = options;
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.unobserve(entry.target);
-      }
-    }, options);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold, root, rootMargin },
+    );
 
     const currentRef = ref.current;
     if (currentRef) {
@@ -22,8 +26,9 @@ export function useIntersectionObserver(options = { threshold: 0.2 }) {
       if (currentRef) {
         observer.unobserve(currentRef);
       }
+      observer.disconnect();
     };
-  }, [options]);
+  }, [threshold, root, rootMargin]);
 
   return [ref, isVisible];
 }

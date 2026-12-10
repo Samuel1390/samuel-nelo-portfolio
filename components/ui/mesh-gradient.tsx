@@ -1,7 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { useEffect, useState } from "react";
+import React from "react";
+import "./mesh-gradient.css";
 
 export interface MeshGradientBackgroundProps {
   className?: string;
@@ -18,136 +19,76 @@ export function MeshGradientBackground({
   className,
   children,
   colors = ["#7c3aed", "#2563eb", "#06b6d4", "#8b5cf6"],
-  speed = 20,
+  speed = 10,
   backgroundColor = "#030014",
 }: MeshGradientBackgroundProps) {
-  const duration1 = 60 / speed;
-  const duration2 = 80 / speed;
-  const duration3 = 90 / speed;
-  const duration4 = 70 / speed;
+  const safeSpeed = speed > 0 ? speed : 10;
+  const duration1 = 120 / safeSpeed;
+  const duration2 = 150 / safeSpeed;
+  const duration3 = 180 / safeSpeed;
+  const duration4 = 140 / safeSpeed;
+  const color1 = colors[0] || "#7c3aed";
+  const color2 = colors[1] || color1;
+  const color3 = colors[2] || color1;
+  const color4 = colors[3] || color1;
 
   return (
     <div
       className={cn("fixed inset-0 overflow-hidden", className || "")}
       style={{ backgroundColor }}
+      data-reduced-motion="prefers-reduced-motion"
     >
-      {/* Gradient orbs */}
-      <div className="absolute inset-0">
+      {/* Pre-blurred radial gradient orbs using closest-side so edges never clip */}
+      <div className="pointer-events-none absolute inset-0">
         {/* Orb 1 - Top left */}
         <div
-          className="absolute h-[60%] w-[60%] rounded-full"
+          className="mesh-orb motion-reduce:animate-none absolute h-[95%] w-[95%] rounded-full will-change-transform"
           style={{
-            left: "-10%",
-            top: "-10%",
-            background: `radial-gradient(circle, ${colors[0]}40 0%, transparent 70%)`,
-            filter: "blur(80px)",
+            left: "-25%",
+            top: "-25%",
+            background: `radial-gradient(closest-side, ${color1}4d 0%, ${color1}26 38%, ${color1}0a 68%, transparent 100%)`,
             animation: `meshMove1 ${duration1}s ease-in-out infinite`,
           }}
         />
 
         {/* Orb 2 - Top right */}
         <div
-          className="absolute h-[50%] w-[50%] rounded-full"
+          className="mesh-orb motion-reduce:animate-none absolute h-[85%] w-[85%] rounded-full will-change-transform"
           style={{
-            right: "-5%",
-            top: "10%",
-            background: `radial-gradient(circle, ${colors[1]}35 0%, transparent 70%)`,
-            filter: "blur(100px)",
+            right: "-22%",
+            top: "-10%",
+            background: `radial-gradient(closest-side, ${color2}42 0%, ${color2}20 38%, ${color2}08 68%, transparent 100%)`,
             animation: `meshMove2 ${duration2}s ease-in-out infinite`,
           }}
         />
 
         {/* Orb 3 - Bottom center */}
         <div
-          className="absolute h-[55%] w-[70%] rounded-full"
+          className="mesh-orb motion-reduce:animate-none absolute h-[90%] w-[95%] rounded-full will-change-transform"
           style={{
-            left: "20%",
-            bottom: "-15%",
-            background: `radial-gradient(circle, ${colors[2]}30 0%, transparent 70%)`,
-            filter: "blur(120px)",
+            left: "5%",
+            bottom: "-30%",
+            background: `radial-gradient(closest-side, ${color3}3a 0%, ${color3}1a 38%, ${color3}06 68%, transparent 100%)`,
             animation: `meshMove3 ${duration3}s ease-in-out infinite`,
           }}
         />
 
         {/* Orb 4 - Center accent */}
         <div
-          className="absolute h-[40%] w-[40%] rounded-full"
+          className="mesh-orb motion-reduce:animate-none absolute h-[75%] w-[75%] rounded-full will-change-transform"
           style={{
-            left: "40%",
-            top: "30%",
-            background: `radial-gradient(circle, ${colors[3] || colors[0]}25 0%, transparent 70%)`,
-            filter: "blur(90px)",
+            left: "20%",
+            top: "15%",
+            background: `radial-gradient(closest-side, ${color4}33 0%, ${color4}16 38%, ${color4}05 68%, transparent 100%)`,
             animation: `meshMove4 ${duration4}s ease-in-out infinite`,
           }}
         />
       </div>
 
-      {/* Subtle noise texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-        }}
-      />
-
       {/* Content layer */}
       {children && (
         <div className="relative z-10 h-full w-full">{children}</div>
       )}
-
-      <style jsx>{`
-        @keyframes meshMove1 {
-          0%,
-          100% {
-            transform: translate(0%, 0%) scale(1);
-          }
-          25% {
-            transform: translate(5%, 10%) scale(1.05);
-          }
-          50% {
-            transform: translate(10%, 5%) scale(0.95);
-          }
-          75% {
-            transform: translate(5%, -5%) scale(1.02);
-          }
-        }
-        @keyframes meshMove2 {
-          0%,
-          100% {
-            transform: translate(0%, 0%) scale(1);
-          }
-          33% {
-            transform: translate(-10%, 8%) scale(1.08);
-          }
-          66% {
-            transform: translate(-5%, -5%) scale(0.95);
-          }
-        }
-        @keyframes meshMove3 {
-          0%,
-          100% {
-            transform: translate(0%, 0%) scale(1);
-          }
-          50% {
-            transform: translate(-8%, -10%) scale(1.1);
-          }
-        }
-        @keyframes meshMove4 {
-          0%,
-          100% {
-            transform: translate(0%, 0%) scale(1);
-          }
-          25% {
-            transform: translate(15%, -10%) scale(0.9);
-          }
-          50% {
-            transform: translate(-10%, 15%) scale(1.1);
-          }
-          75% {
-            transform: translate(-15%, -5%) scale(0.95);
-          }
-        }
-      `}</style>
     </div>
   );
 }

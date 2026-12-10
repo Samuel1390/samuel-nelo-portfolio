@@ -1,7 +1,6 @@
 "use client";
 import React, { useContext, useRef, useState } from "react";
 import { LanguageContext } from "../../context/LanguageContext";
-import Swal from "sweetalert2";
 import sendEmail from "../../../utils/sendEmail";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -19,11 +18,13 @@ const ContactForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const emailRef = useRef(null);
   const messageRef = useRef(null);
+  const honeypotRef = useRef(null);
 
   const [showForm, setShowForm] = useState(false);
 
   async function handleClickSubmit(e) {
     e.preventDefault();
+    const { default: Swal } = await import("sweetalert2");
     if (!EMAIL_REGEX.test(emailRef.current.value) || message.length < 1) {
       Swal.fire({
         icon: "error",
@@ -35,12 +36,30 @@ const ContactForm = () => {
       return;
     }
     setIsLoading(true);
-    const result = await sendEmail(
-      emailRef.current.value,
-      messageRef.current.value,
-      language,
-    );
-    console.log(result);
+    let result;
+    try {
+      result = await sendEmail(
+        emailRef.current.value,
+        messageRef.current.value,
+        language,
+        honeypotRef.current?.value ?? "",
+      );
+    } catch {
+      Swal.fire({
+        icon: "error",
+        title:
+          language === "spanish"
+            ? "Error al enviar el mensaje"
+            : "Error to send the menssage",
+        text:
+          language === "spanish"
+            ? "Si deseas enviarme un email: " + MY_EMAIL
+            : "If you wish send me an  email: " + MY_EMAIL,
+      });
+      return;
+    } finally {
+      setIsLoading(false);
+    }
     if (result?.status >= 400) {
       Swal.fire({
         icon: "error",
@@ -53,7 +72,6 @@ const ContactForm = () => {
             ? "Si deseas enviarme un email: " + MY_EMAIL
             : "If you wish send me an  email: " + MY_EMAIL,
       });
-      setIsLoading(false);
       return;
     }
     Swal.fire({
@@ -62,7 +80,6 @@ const ContactForm = () => {
       text: result?.message,
       draggable: true,
     });
-    setIsLoading(false);
     return;
   }
   function handleMessageInput() {
@@ -119,6 +136,16 @@ const ContactForm = () => {
         <h2 className="font-bold text-xl w-full text-center">
           {language === "spanish" ? "Contáctame" : "Contact me"}
         </h2>
+        <input
+          type="text"
+          name="website"
+          ref={honeypotRef}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+          defaultValue=""
+        />
         <div className="flex flex-col">
           <label className="self-start" htmlFor="email">
             Email:
@@ -130,7 +157,11 @@ const ContactForm = () => {
             id="email"
             min={3}
             required
-            placeholder={language ? "Introduce tu email" : "Write your email"}
+            placeholder={
+              language === "spanish"
+                ? "Introduce tu email"
+                : "Write your email"
+            }
             ref={emailRef}
           />
         </div>

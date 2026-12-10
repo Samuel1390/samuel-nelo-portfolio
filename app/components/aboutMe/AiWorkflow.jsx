@@ -35,7 +35,7 @@ const AiWorkflow = ({ language }) => {
           : "How AI is integrated into my workflow"}
       </h2>
       <div className="grid w-full mx-auto px-5 md:grid-cols-2 gap-10">
-        <div className="bg-gradient-to-br shadow-neutral-900/60 shadow-md relative to-gray-800/80 p-6 from-gray-950/80 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
+        <div className="p-6 shadow-neutral-900/60 shadow-md relative bg-radial from-black to-gray-900 shadow-neutral-900/60 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
           <Image
             className="absolute opacity-30 bottom-[-10%] left-[-10%] z-50 pointer-events-none"
             height={280}
@@ -58,18 +58,18 @@ const AiWorkflow = ({ language }) => {
           <div className="text-pre">
             {language === "spanish"
               ? formatText(
-                  AIWorkflow.ai.spanishText,
-                  numberOnHover,
-                  setNumberOnHover,
-                )
+                AIWorkflow.ai.spanishText,
+                numberOnHover,
+                setNumberOnHover,
+              )
               : formatText(
-                  AIWorkflow.ai.englishText,
-                  numberOnHover,
-                  setNumberOnHover,
-                )}
+                AIWorkflow.ai.englishText,
+                numberOnHover,
+                setNumberOnHover,
+              )}
           </div>
         </div>
-        <div className="bg-gradient-to-br shadow-neutral-900/60 shadow-md relative to-gray-800/80 p-6 from-gray-950/80 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
+        <div className="bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-neutral-900/60 shadow-md relative p-6 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
           <Image
             className="absolute opacity-30 bottom-[-10%] left-[-10%] z-50 pointer-events-none rounded-full"
             height={280}
@@ -94,15 +94,15 @@ const AiWorkflow = ({ language }) => {
           <div className="text-pre">
             {language === "spanish"
               ? formatText(
-                  AIWorkflow.programmer.spanishText,
-                  numberOnHover,
-                  setNumberOnHover,
-                )
+                AIWorkflow.programmer.spanishText,
+                numberOnHover,
+                setNumberOnHover,
+              )
               : formatText(
-                  AIWorkflow.programmer.englishText,
-                  numberOnHover,
-                  setNumberOnHover,
-                )}
+                AIWorkflow.programmer.englishText,
+                numberOnHover,
+                setNumberOnHover,
+              )}
           </div>
         </div>
       </div>
