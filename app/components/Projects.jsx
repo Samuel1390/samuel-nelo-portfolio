@@ -27,7 +27,7 @@ const ICONS = {
   javascript: <JsSvg />,
   react: <ReactSvg />,
   tailwind: <TailwindSvg />,
-  typescript: <TypescriptSvg fillColor="#fff" />,
+  typescript: <TypescriptSvg fillColor="#0f172a" />,
   nextjs: <NextSvg />,
   python: <PythonSvg />,
   pytorch: <PyTorchSvg />,
@@ -63,7 +63,7 @@ export function Projects({ projects }) {
       </h2>
       <div
         ref={refProject}
-        className={` flex-wrap justify-center max-w-200 flex w-[calc(100vw-20px)] p-7 gap-7 ${projectIsVisible ? "animate-fade-in-up" : "opacity-0"}`}
+        className={`w-full max-w-4xl mx-auto px-5 py-4 grid grid-cols-1 md:grid-cols-2 gap-7 ${projectIsVisible ? "animate-fade-in-up" : "opacity-0"}`}
       >
         {projects.map((project) => {
           const {
@@ -83,9 +83,7 @@ export function Projects({ projects }) {
           return (
             <div
               key={title + pageLink} // projects section
-              className={`project flex flex-col grow basis-70 bg-neutral-50 border-neutral-50 border gap-2
-                
-                `}
+              className="project flex flex-col bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-md backdrop-blur-sm border border-neutral-400 rounded-lg overflow-hidden gap-2 text-neutral-100"
             >
               <div className="projects-picture relative min-h-50 w-full h-40 overflow-hidden">
                 <Image
@@ -101,13 +99,13 @@ export function Projects({ projects }) {
                 />
               </div>
               <div className="flex justify-between p-4 h-full ">
-                <div className="project-text">
+                <div className="project-text w-full">
                   <div>
                     <a
                       href={pageLink}
                       rel="noopener noreferrer"
                       target="_blank"
-                      className="hover:text-sky-400 my-8 text-sky-700 underline text-3xl font-semibold"
+                      className="hover:text-sky-300 my-4 text-sky-400 underline text-3xl font-semibold"
                     >
                       {title}
                     </a>
@@ -126,7 +124,7 @@ export function Projects({ projects }) {
                         );
                       })}
                     </div>
-                    <p className="text-slate-800 pt-4">
+                    <p className="text-neutral-200 pt-4">
                       {(language === "spanish"
                         ? projectDescription
                         : projectDescriptionEn
@@ -140,7 +138,7 @@ export function Projects({ projects }) {
                                 href="https://www.instagram.com/samuel_nelo.py/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-sky-700 font-semibold underline hover:text-sky-500"
+                                className="text-sky-400 font-semibold underline hover:text-sky-300"
                               >
                                 @samuel_nelo.py
                               </a>
@@ -148,7 +146,7 @@ export function Projects({ projects }) {
                           </span>
                         ))}
                     </p>
-                    <p className="text-[.9rem] my-4 text-slate-600">
+                    <p className="text-[.9rem] my-4 text-neutral-400">
                       {language === "spanish"
                         ? typeDescription
                         : typeDescriptionEn}
@@ -156,12 +154,12 @@ export function Projects({ projects }) {
                   </div>
                   <div>
                     <div className="gap-4 flex items-center justify-center">
-                      <h2 className="text-2xl font-bold text-zinc-900">
+                      <h2 className="text-2xl font-bold text-neutral-100">
                         {language === "spanish"
                           ? "Tecnologías"
                           : "Technologies"}
                       </h2>
-                      <Box className="text-gray-900" size={20} />
+                      <Box className="text-neutral-100" size={20} />
                     </div>
                     <div className="skills-container">
                       {technologies.map((tech, i) => {
@@ -177,10 +175,10 @@ export function Projects({ projects }) {
                       })}
                     </div>
                     <div className="flex items-center flex-col text-center p-2.5 gap-2">
-                      <span className="bg-teal-400/50 px-2 w-full self-end py-2 rounded-sm text-zinc-950 border-teal-950 border-l-4">
+                      <span className="bg-emerald-500/20 px-2 w-full self-end py-2 rounded-sm text-neutral-100 border-emerald-400 border-l-4">
                         {language === "spanish" ? "Ir al " : "go to the "}
                         <a
-                          className="ml-1 text-teal-950 underline font-bold"
+                          className="ml-1 text-emerald-300 hover:text-emerald-200 underline font-bold"
                           href={codeSource}
                           rel="noopener noreferrer"
                           target="_blank"

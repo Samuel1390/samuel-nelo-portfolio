@@ -43,13 +43,11 @@ export function AboutMe() {
       <article
         ref={refContainer}
         id="about-me-section"
-        className={`
-    place-content-center p-0
-    flex justify-center ${containerIsVisible ? "animate-fade-in-up" : "opacity-0"} `}
+        className={`w-full max-w-4xl mx-auto px-5 flex justify-center ${containerIsVisible ? "animate-fade-in-up" : "opacity-0"}`}
       >
-        <div className="about-section border border-solid border-neutral-50 flex grow-{1} font-lato bg-radial from-black to-gray-900 shadow-neutral-900/60 h-full">
+        <div className="about-section w-full rounded-lg border border-solid border-neutral-400 flex font-lato bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-md overflow-hidden h-full">
           <section className="about-me-section">
-            <div className="about-text-container max-w-120 p-10 text-center">
+            <div className="about-text-container flex-1 p-8 sm:p-10 text-center">
               <div className="icon-div">
                 <h2 className="subtitle">
                   {language === "spanish" ? "Acerca de mí" : "About Me"}

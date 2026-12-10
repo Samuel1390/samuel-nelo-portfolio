@@ -17,10 +17,12 @@ const projects = [
       tagsEn: [
         { name: "Most recent project", color: "#ffeb33" },
         { name: "AI from scratch", color: "#60a5fa" },
+        { name: "Favorite project", color: "#ffff22" },
       ],
       tagsEs: [
         { name: "Proyecto más reciente", color: "#ffeb33" },
         { name: "IA desde cero", color: "#60a5fa" },
+        { name: "Proyecto favorito", color: "#ffff22" },
       ],
     },
   },
@@ -39,14 +41,8 @@ const projects = [
     codeSource: "https://github.com/Samuel1390/snow-animations",
     technologies: ["html", "css", "typescript", "react", "tailwind", "next.js"],
     tags: {
-      tagsEn: [
-        { name: "App open to contributions", color: "#99ffaa" },
-        { name: "Favorite project", color: "#ffff22" },
-      ],
-      tagsEs: [
-        { name: "Aplicación abierta a contribuciones", color: "#99ffaa" },
-        { name: "Proyecto favorito", color: "#ffff22" },
-      ],
+      tagsEn: [{ name: "App open to contributions", color: "#99ffaa" }],
+      tagsEs: [{ name: "Aplicación abierta a contribuciones", color: "#99ffaa" }],
     },
   },
   {
@@ -82,14 +78,8 @@ const projects = [
     codeSource: "https://github.com/Samuel1390/segment-ai",
     technologies: ["html", "css", "typescript", "react", "tailwind", "next.js"],
     tags: {
-      tagsEn: [
-        { name: "Most recent app", color: "#ffeb33" },
-        { name: "App with AI integration", color: "#60a5fa" },
-      ],
-      tagsEs: [
-        { name: "Página más reciente", color: "#ffeb33" },
-        { name: "Aplicación con IA integrada", color: "#60a5fa" },
-      ],
+      tagsEn: [{ name: "App with AI integration", color: "#60a5fa" }],
+      tagsEs: [{ name: "Aplicación con IA integrada", color: "#60a5fa" }],
     },
   },
 ];

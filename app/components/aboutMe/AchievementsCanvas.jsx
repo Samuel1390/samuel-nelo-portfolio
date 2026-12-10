@@ -16,7 +16,7 @@ const AchievementsCanvas = ({ onClick, onPointerLeave }) => {
       onPointerMove={() => invalidateRef.current?.()}
       onClick={onClick}
       onPointerLeave={onPointerLeave}
-      className="absolute inset-0 max-h-[700px]"
+      className="absolute inset-0 h-full w-full"
     >
       <ambientLight intensity={1} />
       <directionalLight position={[10, 10, 10]} />

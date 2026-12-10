@@ -1,35 +1,117 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  BarChart3,
+  Bot,
+  Brain,
+  Cpu,
+  Grid3x3,
+  Plug,
+  Sigma,
+  Table,
+  Terminal,
+  Triangle,
+} from "lucide-react";
+import {
+  CssSvg,
+  GitSvg,
+  GithubSvg,
+  HtmlSvg,
+  JsSvg,
+  NextSvg,
+  PyTorchSvg,
+  PythonSvg,
+  ReactSvg,
+  TailwindSvg,
+  TypescriptSvg,
+} from "../Icons";
 import Card from "./Card";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 
 const SKILLS_LIST = [
-  { es: "HTML", en: "HTML" },
-  { es: "CSS", en: "CSS" },
-  { es: "JavaScript", en: "JavaScript" },
-  { es: "TypeScript", en: "TypeScript" },
-  { es: "React", en: "React" },
-  { es: "Next.js", en: "Next.js" },
-  { es: "Tailwind CSS", en: "Tailwind CSS" },
-  { es: "Git", en: "Git" },
-  { es: "GitHub", en: "GitHub" },
-  { es: "Matemáticas", en: "Mathematics" },
-  { es: "Matemáticas Discretas", en: "Discrete Mathematics" },
-  { es: "Álgebra Lineal", en: "Linear Algebra" },
-  { es: "Cálculo Vectorial", en: "Vector Calculus" },
-  { es: "NumPy", en: "NumPy" },
-  { es: "Pandas", en: "Pandas" },
-  { es: "Matplotlib", en: "Matplotlib" },
-  { es: "Machine Learning", en: "Machine Learning" },
-  { es: "Python", en: "Python" },
-  { es: "PyTorch", en: "PyTorch" },
-  { es: "Deep Learning", en: "Deep Learning" },
-  { es: "Linux", en: "Linux" },
-  { es: "Manejo de APIs", en: "API Integration" },
-  { es: "Orquestación de Agentes", en: "Agent Orchestration" },
-  { es: "Vercel", en: "Vercel" },
+  { id: "html", es: "HTML", en: "HTML" },
+  { id: "css", es: "CSS", en: "CSS" },
+  { id: "javascript", es: "JavaScript", en: "JavaScript" },
+  { id: "typescript", es: "TypeScript", en: "TypeScript" },
+  { id: "react", es: "React", en: "React" },
+  { id: "nextjs", es: "Next.js", en: "Next.js" },
+  { id: "tailwind", es: "Tailwind CSS", en: "Tailwind CSS" },
+  { id: "git", es: "Git", en: "Git" },
+  { id: "github", es: "GitHub", en: "GitHub" },
+  { id: "math", es: "Matemáticas", en: "Mathematics" },
+  { id: "discrete", es: "Matemáticas Discretas", en: "Discrete Mathematics" },
+  { id: "linalg", es: "Álgebra Lineal", en: "Linear Algebra" },
+  { id: "vectorcalc", es: "Cálculo Vectorial", en: "Vector Calculus" },
+  { id: "numpy", es: "NumPy", en: "NumPy" },
+  { id: "pandas", es: "Pandas", en: "Pandas" },
+  { id: "matplotlib", es: "Matplotlib", en: "Matplotlib" },
+  { id: "ml", es: "Machine Learning", en: "Machine Learning" },
+  { id: "python", es: "Python", en: "Python" },
+  { id: "pytorch", es: "PyTorch", en: "PyTorch" },
+  { id: "dl", es: "Deep Learning", en: "Deep Learning" },
+  { id: "linux", es: "Linux", en: "Linux" },
+  { id: "apis", es: "Manejo de APIs", en: "API Integration" },
+  { id: "agents", es: "Orquestación de Agentes", en: "Agent Orchestration" },
+  { id: "vercel", es: "Vercel", en: "Vercel" },
 ];
+
+function renderSkillIcon(id) {
+  switch (id) {
+    case "html":
+      return <HtmlSvg className="w-7 h-7 shrink-0 fill-orange-500 text-orange-500" />;
+    case "css":
+      return <CssSvg className="w-7 h-7 shrink-0 fill-sky-500 text-sky-500" />;
+    case "javascript":
+      return <JsSvg className="w-7 h-7 shrink-0 fill-yellow-400 text-yellow-400" />;
+    case "typescript":
+      return (
+        <TypescriptSvg
+          className="w-7 h-7 shrink-0 text-blue-500"
+          fillColor="#0f172a"
+        />
+      );
+    case "react":
+      return <ReactSvg className="w-7 h-7 shrink-0 text-cyan-400" />;
+    case "nextjs":
+      return <NextSvg className="w-7 h-7 shrink-0 text-white" />;
+    case "tailwind":
+      return <TailwindSvg className="w-7 h-7 shrink-0 text-cyan-400" />;
+    case "git":
+      return <GitSvg className="w-7 h-7 shrink-0 fill-orange-500 text-orange-500" />;
+    case "github":
+      return <GithubSvg className="w-7 h-7 shrink-0 fill-white text-white" />;
+    case "python":
+      return <PythonSvg className="w-7 h-7 shrink-0 text-yellow-300" />;
+    case "pytorch":
+      return <PyTorchSvg className="w-7 h-7 shrink-0 text-orange-500" />;
+    case "math":
+    case "discrete":
+    case "linalg":
+    case "vectorcalc":
+      return <Sigma className="w-7 h-7 shrink-0 text-emerald-400" />;
+    case "numpy":
+      return <Grid3x3 className="w-7 h-7 shrink-0 text-sky-400" />;
+    case "pandas":
+      return <Table className="w-7 h-7 shrink-0 text-indigo-400" />;
+    case "matplotlib":
+      return <BarChart3 className="w-7 h-7 shrink-0 text-amber-400" />;
+    case "ml":
+      return <Brain className="w-7 h-7 shrink-0 text-purple-400" />;
+    case "dl":
+      return <Cpu className="w-7 h-7 shrink-0 text-pink-400" />;
+    case "linux":
+      return <Terminal className="w-7 h-7 shrink-0 text-emerald-300" />;
+    case "apis":
+      return <Plug className="w-7 h-7 shrink-0 text-cyan-300" />;
+    case "agents":
+      return <Bot className="w-7 h-7 shrink-0 text-emerald-400" />;
+    case "vercel":
+      return <Triangle className="w-7 h-7 shrink-0 text-white fill-white" />;
+    default:
+      return <Sigma className="w-7 h-7 shrink-0 text-emerald-400" />;
+  }
+}
 
 const INACTIVITY_RESUME_MS = 2000;
 const AUTO_ROTATION_RAD_PER_SEC = 0.32;
@@ -116,7 +198,11 @@ export default function TechSkillsSphere({ language }) {
   const [ref, isVisible] = useIntersectionObserver();
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const projectedRef = useRef([]);
+  const hoveredIndexRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [displayIndex, setDisplayIndex] = useState(null);
 
   const unitPoints = useMemo(
     () => buildFibonacciSpherePoints(SKILLS_LIST.length),
@@ -202,6 +288,14 @@ export default function TechSkillsSphere({ language }) {
         const screenY = centerY + y3d * scale;
         const depthNorm = (rotated.z + 1) * 0.5; // 0 (back) -> 1 (front)
         const alpha = 0.18 + 0.82 * Math.pow(depthNorm, 1.35);
+        const fontSize = Math.round(baseFontSize * (0.84 + 0.24 * scale));
+        const label =
+          language === "spanish"
+            ? SKILLS_LIST[index].es
+            : SKILLS_LIST[index].en;
+
+        ctx.font = `600 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        const halfWidth = ctx.measureText(label).width * 0.5;
 
         return {
           index,
@@ -210,35 +304,40 @@ export default function TechSkillsSphere({ language }) {
           screenY,
           scale,
           alpha,
-          label:
-            language === "spanish"
-              ? SKILLS_LIST[index].es
-              : SKILLS_LIST[index].en,
+          fontSize,
+          halfWidth,
+          label,
         };
       });
 
       projected.sort((a, b) => a.z - b.z);
+      projectedRef.current = projected;
 
       ctx.textBaseline = "middle";
       ctx.textAlign = "center";
 
       for (const item of projected) {
-        const dotRadius = Math.max(2.1, 3.6 * item.scale);
-        const fontSize = Math.round(baseFontSize * (0.84 + 0.24 * item.scale));
+        const isHovered = item.index === hoveredIndexRef.current;
+        const dotRadius =
+          Math.max(2.1, 3.6 * item.scale) * (isHovered ? 1.45 : 1);
+        const effectiveAlpha = isHovered ? 1 : item.alpha;
+        const color = isHovered
+          ? "rgba(38, 255, 172, 1)"
+          : `rgba(255, 255, 255, ${effectiveAlpha.toFixed(3)})`;
 
         // Draw point on the sphere (no axes, no arrows)
         ctx.beginPath();
         ctx.arc(item.screenX, item.screenY, dotRadius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${item.alpha.toFixed(3)})`;
+        ctx.fillStyle = color;
         ctx.fill();
 
         // Draw skill label
-        ctx.font = `600 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-        ctx.fillStyle = `rgba(255, 255, 255, ${item.alpha.toFixed(3)})`;
+        ctx.font = `600 ${item.fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.fillStyle = color;
         ctx.fillText(
           item.label,
           item.screenX,
-          item.screenY - dotRadius - fontSize * 0.72,
+          item.screenY - dotRadius - item.fontSize * 0.72,
         );
       }
 
@@ -252,6 +351,39 @@ export default function TechSkillsSphere({ language }) {
       resizeObserver.disconnect();
     };
   }, [language, unitPoints]);
+
+  const findHoveredSkill = (clientX, clientY) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+
+    const list = projectedRef.current;
+    // Traverse front-to-back so closer points win overlaps
+    for (let i = list.length - 1; i >= 0; i--) {
+      const item = list[i];
+      const hitHalfW = Math.max(22, item.halfWidth + 10);
+      const labelCenterY = item.screenY - item.fontSize * 0.45;
+      if (
+        Math.abs(mx - item.screenX) <= hitHalfW &&
+        Math.abs(my - labelCenterY) <= 20
+      ) {
+        return item.index;
+      }
+    }
+    return null;
+  };
+
+  const updateHovered = (nextIndex) => {
+    if (hoveredIndexRef.current !== nextIndex) {
+      hoveredIndexRef.current = nextIndex;
+      setHoveredIndex(nextIndex);
+      if (nextIndex !== null) {
+        setDisplayIndex(nextIndex);
+      }
+    }
+  };
 
   const handlePointerDown = (e) => {
     const canvas = canvasRef.current;
@@ -271,7 +403,10 @@ export default function TechSkillsSphere({ language }) {
 
   const handlePointerMove = (e) => {
     const ps = pointerStateRef.current;
-    if (!ps.active) return;
+    if (!ps.active) {
+      updateHovered(findHoveredSkill(e.clientX, e.clientY));
+      return;
+    }
 
     const dx = e.clientX - ps.lastX;
     const dy = e.clientY - ps.lastY;
@@ -302,6 +437,20 @@ export default function TechSkillsSphere({ language }) {
     setIsDragging(false);
   };
 
+  const handlePointerLeave = () => {
+    if (!pointerStateRef.current.active) {
+      updateHovered(null);
+    }
+  };
+
+  const activeSkill =
+    displayIndex !== null ? SKILLS_LIST[displayIndex] : null;
+  const cursorStyle = isDragging
+    ? "cursor-grabbing"
+    : hoveredIndex !== null
+      ? "cursor-pointer"
+      : "cursor-grab";
+
   return (
     <Card
       ref={ref}
@@ -313,8 +462,8 @@ export default function TechSkillsSphere({ language }) {
         </h2>
         <p className="text-xs text-neutral-400 text-center">
           {language === "spanish"
-            ? "Espacio R³ interactivo · Arrastra para rotar"
-            : "Interactive R³ space · Drag to rotate"}
+            ? "Espacio R³ interactivo · Pasa el cursor o arrastra para rotar"
+            : "Interactive R³ space · Hover or drag to rotate"}
         </p>
       </div>
       <div
@@ -327,13 +476,33 @@ export default function TechSkillsSphere({ language }) {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
+          onPointerLeave={handlePointerLeave}
           aria-label={
             language === "spanish"
               ? "Esfera 3D interactiva de habilidades técnicas"
               : "Interactive 3D sphere of technical skills"
           }
-          className={`w-full h-full block ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`w-full h-full block ${cursorStyle}`}
         />
+
+        {/* Hover skill badge with smooth fade-in / fade-out */}
+        <div
+          aria-live="polite"
+          className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-lg border border-emerald-400/50 bg-neutral-950/90 backdrop-blur-md shadow-lg transition-all duration-300 ease-out ${
+            hoveredIndex !== null && activeSkill
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-2"
+          }`}
+        >
+          {activeSkill && (
+            <>
+              {renderSkillIcon(activeSkill.id)}
+              <span className="text-sm font-semibold text-white whitespace-nowrap">
+                {language === "spanish" ? activeSkill.es : activeSkill.en}
+              </span>
+            </>
+          )}
+        </div>
       </div>
     </Card>
   );

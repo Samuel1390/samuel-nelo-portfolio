@@ -19,7 +19,7 @@ export function Skills() {
       >
         {language === "spanish" ? "Habilidades" : "Skills"}
       </h2>
-      <div className="grid gap-6 max-w-[800px] grid-cols-1 md:grid-cols-2 mx-auto w-[calc(100vw-2rem)] sm:w-full">
+      <div className="w-full max-w-4xl mx-auto px-5 grid gap-6 grid-cols-1 md:grid-cols-2">
         <EnglishLevel language={language} />
         <SoftSkills />
         <TechSkillsSphere language={language} />
