@@ -636,3 +636,265 @@ test("R4: Top.jsx, QuickLinks.jsx, Projects.jsx, ContactForm.jsx, AboutMe.jsx fu
     "<a> must not be nested inside <button> in AboutMe.jsx",
   );
 });
+
+// ============================================================================
+// R1 (UI): Scroll-Reveal Transitions & Project Diagonal White Border
+// ============================================================================
+
+test("R1 UI: useIntersectionObserver.js uses low default threshold, early ref guard, one-shot unobserve, and async SSR/no-IO fallback", () => {
+  const obsSrc = stripJsComments(
+    readRepoFile("app/components/hooks/useIntersectionObserver.js"),
+  );
+
+  // Default threshold <= 0.1 so tall mobile containers trigger promptly
+  const thresholdMatch = obsSrc.match(/\bthreshold\s*=\s*(\d+(?:\.\d+)?)/);
+  assert.ok(
+    thresholdMatch,
+    "useIntersectionObserver must define a numeric default threshold",
+  );
+  const defaultThreshold = Number(thresholdMatch[1]);
+  assert.ok(
+    defaultThreshold > 0 && defaultThreshold <= 0.1,
+    `Expected default threshold in (0, 0.1], got ${defaultThreshold}`,
+  );
+
+  // Early ref guard before creating observer
+  assert.match(
+    obsSrc,
+    /if\s*\(\s*!currentRef\s*\)\s*return\b/,
+    "useIntersectionObserver must guard with `if (!currentRef) return`",
+  );
+
+  // Preserves scalar dependency array [threshold, root, rootMargin]
+  assert.match(
+    obsSrc,
+    /\[\s*threshold\s*,\s*root\s*,\s*rootMargin\s*\]/,
+    "useIntersectionObserver must preserve [threshold, root, rootMargin] deps",
+  );
+  assert.ok(
+    !/\[\s*options\s*\]/.test(obsSrc),
+    "useIntersectionObserver must not depend on raw options object",
+  );
+
+  // Handles multi-entry batches and unobserves once visible
+  assert.match(
+    obsSrc,
+    /entries\.some\s*\(/,
+    "IntersectionObserver callback must check entries.some(...)",
+  );
+  assert.match(
+    obsSrc,
+    /\.unobserve\s*\(/,
+    "useIntersectionObserver must call observer.unobserve(...) after reveal",
+  );
+
+  // Non-resetting visibility: never calls setIsVisible(false)
+  assert.ok(
+    !/setIsVisible\s*\(\s*false\s*\)/.test(obsSrc),
+    "useIntersectionObserver must never reset isVisible back to false",
+  );
+
+  // No synchronous setIsVisible(...) in top-level useEffect body; async fallback when IO is missing
+  assert.match(
+    obsSrc,
+    /typeof\s+IntersectionObserver\s*===\s*["']undefined["']/,
+    "useIntersectionObserver must handle environments without IntersectionObserver",
+  );
+  assert.match(
+    obsSrc,
+    /(?:requestAnimationFrame|setTimeout)\s*\(\s*\(\)\s*=>\s*(?:\{\s*)?setIsVisible\s*\(\s*true\s*\)/,
+    "Fallback reveal must schedule setIsVisible(true) asynchronously via requestAnimationFrame or setTimeout",
+  );
+  assert.ok(
+    !/if\s*\(\s*typeof\s+IntersectionObserver\s*===\s*["']undefined["']\s*\)\s*\{\s*setIsVisible\s*\(/m.test(
+      obsSrc,
+    ),
+    "useIntersectionObserver must not call setIsVisible synchronously inside useEffect",
+  );
+});
+
+test("R1 UI: app/globals.css preserves .project-img diagonal clip-path and adds white diagonal bottom border via .projects-picture::after", () => {
+  const globalsCss = readRepoFile("app/globals.css");
+
+  assert.match(
+    globalsCss,
+    /\.project-img\s*\{[\s\S]*?clip-path:\s*polygon\(\s*0(?:%|px)?\s+0(?:%|px)?\s*,\s*100%\s+0(?:%|px)?\s*,\s*100%\s+90%\s*,\s*0(?:%|px)?\s+100%\s*\)/,
+    "globals.css must preserve .project-img diagonal clip-path polygon(0 0, 100% 0, 100% 90%, 0% 100%)",
+  );
+
+  const afterRuleMatch = globalsCss.match(
+    /\.projects-picture::after\s*\{([\s\S]*?)\}/,
+  );
+  assert.ok(
+    afterRuleMatch,
+    "globals.css must define .projects-picture::after for the diagonal white bottom border",
+  );
+  const afterBody = afterRuleMatch[1];
+  assert.match(afterBody, /content:\s*["']{2}/);
+  assert.match(afterBody, /position:\s*absolute/);
+  assert.match(afterBody, /pointer-events:\s*none/);
+  assert.match(
+    afterBody,
+    /background(?:-color)?:\s*(?:#ffffff|#fff|white|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))/i,
+    ".projects-picture::after must draw a solid #ffffff white border",
+  );
+  assert.match(
+    afterBody,
+    /clip-path:\s*polygon\([\s\S]*?100%[\s\S]*?90%[\s\S]*?\)/,
+    ".projects-picture::after must use a matching 100% -> 90% diagonal clip-path",
+  );
+  assert.match(
+    globalsCss,
+    /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/,
+    "globals.css must keep prefers-reduced-motion reduced animation rule",
+  );
+});
+
+test("R1 UI: Projects.jsx defines top-level ProjectCard with per-card scroll reveal, motion-reduce safety, and preserved Image/picture structure", () => {
+  const projectsSrc = stripJsComments(
+    readRepoFile("app/components/Projects.jsx"),
+  );
+
+  // Module top-level ProjectCard (column-0 declaration outside Projects)
+  const cardDeclMatch = projectsSrc.match(
+    /^(?:export\s+)?(?:function\s+ProjectCard\b|const\s+ProjectCard\s*=)/m,
+  );
+  const projectsDeclMatch = projectsSrc.match(
+    /^(?:export\s+)?function\s+Projects\b/m,
+  );
+  assert.ok(
+    cardDeclMatch && projectsDeclMatch,
+    "Projects.jsx must declare top-level ProjectCard and export function Projects",
+  );
+  assert.match(projectsSrc, /<ProjectCard\b/);
+
+  // Per-card useIntersectionObserver inside ProjectCard and heading observer in Projects (>= 2 calls)
+  const ioCalls = projectsSrc.match(/\buseIntersectionObserver\s*\(/g) || [];
+  assert.ok(
+    ioCalls.length >= 2,
+    `Expected at least 2 useIntersectionObserver calls in Projects.jsx (heading + ProjectCard), got ${ioCalls.length}`,
+  );
+  assert.ok(
+    !/refProject/.test(projectsSrc),
+    "Projects.jsx must not gate the entire grid with refProject",
+  );
+
+  // Subtle transition classes and permanent visible + motion-reduce fallbacks
+  assert.match(
+    projectsSrc,
+    /transition-\[opacity,translate(?:,transform)?\]/,
+  );
+  assert.match(
+    projectsSrc,
+    /(?:opacity-100\s+translate-y-0|translate-y-0\s+opacity-100)/,
+  );
+  assert.match(projectsSrc, /motion-reduce:opacity-100/);
+  assert.match(projectsSrc, /motion-reduce:translate-y-0/);
+  assert.match(projectsSrc, /motion-reduce:transition-none/);
+  assert.ok(
+    !/animate-fade-in-(?:up|down)/.test(projectsSrc),
+    "Projects.jsx must not use animate-fade-in-up or animate-fade-in-down scroll gating",
+  );
+
+  // Preserved projects-picture + next/image structure
+  assert.match(
+    projectsSrc,
+    /className=\{?\s*["'`][^"'`]*\bprojects-picture\b/,
+  );
+  assert.match(
+    projectsSrc,
+    /<Image\b[\s\S]*?\bfill\b[\s\S]*?className=\{?\s*["'`][^"'`]*\bproject-img\b/,
+  );
+});
+
+test("R1 UI: AboutMe, AiWorkflow, and Skills components use subtle permanent scroll-reveal transitions with motion-reduce safety", () => {
+  const components = [
+    {
+      path: "app/components/aboutMe/AboutMe.jsx",
+      minObservers: 2,
+      rejectHighThreshold: true,
+    },
+    {
+      path: "app/components/aboutMe/AiWorkflow.jsx",
+      minObservers: 3, // heading + AI card + programmer card
+      rejectHighThreshold: true,
+    },
+    {
+      path: "app/components/skills/Skills.jsx",
+      minObservers: 1,
+      rejectHighThreshold: true,
+    },
+    {
+      path: "app/components/skills/EnglishLevel.jsx",
+      minObservers: 1,
+      rejectHighThreshold: true,
+    },
+    {
+      path: "app/components/skills/SoftSkills.jsx",
+      minObservers: 1,
+      rejectHighThreshold: true,
+    },
+    {
+      path: "app/components/skills/TechSkillsSphere.jsx",
+      minObservers: 1,
+      rejectHighThreshold: true,
+    },
+  ];
+
+  for (const spec of components) {
+    const src = stripJsComments(readRepoFile(spec.path));
+
+    const ioCount = (src.match(/\buseIntersectionObserver\s*\(/g) || []).length;
+    assert.ok(
+      ioCount >= spec.minObservers,
+      `${spec.path}: expected >= ${spec.minObservers} useIntersectionObserver calls, got ${ioCount}`,
+    );
+
+    if (spec.rejectHighThreshold) {
+      for (const m of src.matchAll(
+        /useIntersectionObserver\s*\(\s*\{[^}]*threshold:\s*(\d+(?:\.\d+)?)/g,
+      )) {
+        assert.ok(
+          Number(m[1]) <= 0.1,
+          `${spec.path}: expected threshold <= 0.1 for mobile safety, got ${m[1]}`,
+        );
+      }
+    }
+
+    assert.match(
+      src,
+      /transition-\[opacity,translate(?:,transform)?\]/,
+      `${spec.path}: expected transition-[opacity,translate]`,
+    );
+    assert.match(
+      src,
+      /(?:opacity-100\s+translate-y-0|translate-y-0\s+opacity-100)/,
+      `${spec.path}: expected permanent opacity-100 translate-y-0 state`,
+    );
+    assert.match(
+      src,
+      /motion-reduce:opacity-100/,
+      `${spec.path}: expected motion-reduce:opacity-100`,
+    );
+    assert.match(
+      src,
+      /motion-reduce:translate-y-0/,
+      `${spec.path}: expected motion-reduce:translate-y-0`,
+    );
+    assert.match(
+      src,
+      /motion-reduce:transition-none/,
+      `${spec.path}: expected motion-reduce:transition-none`,
+    );
+    assert.ok(
+      !/animate-fade-in-(?:up|down)/.test(src),
+      `${spec.path}: must not retain animate-fade-in-up or animate-fade-in-down scroll gating`,
+    );
+  }
+
+  // TechSkillsSphere must preserve its interactive hover skill badge
+  const sphereSrc = readRepoFile(
+    "app/components/skills/TechSkillsSphere.jsx",
+  );
+  assert.match(sphereSrc, /hoveredIndex\s*!==\s*null\s*&&\s*activeSkill/);
+});

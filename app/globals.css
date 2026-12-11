@@ -198,6 +198,20 @@ body {
 .project-img {
   clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
 }
+.projects-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-color: #ffffff;
+  clip-path: polygon(
+    0% calc(100% - 3px),
+    100% calc(90% - 3px),
+    100% 90%,
+    0% 100%
+  );
+}
 .project-icon-container {
   display: flex;
   align-items: center;

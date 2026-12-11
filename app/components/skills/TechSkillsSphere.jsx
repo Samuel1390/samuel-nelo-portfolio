@@ -195,7 +195,7 @@ function applyMatrix(m, p) {
 }
 
 export default function TechSkillsSphere({ language }) {
-  const [ref, isVisible] = useIntersectionObserver();
+  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const projectedRef = useRef([]);
@@ -454,7 +454,7 @@ export default function TechSkillsSphere({ language }) {
   return (
     <Card
       ref={ref}
-      className={`skill md:col-span-2 ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
+      className={`skill md:col-span-2 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
     >
       <div className="flex flex-col items-center gap-1 mb-2">
         <h2 className="subtitle text-center !mb-0">

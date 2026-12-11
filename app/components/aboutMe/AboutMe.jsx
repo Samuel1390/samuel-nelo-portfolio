@@ -25,10 +25,10 @@ const paragraphs = {
 
 export function AboutMe() {
   const [refContainer, containerIsVisible] = useIntersectionObserver({
-    threshold: 0.2,
+    threshold: 0.05,
   });
   const [refTitle, titleIsVisible] = useIntersectionObserver({
-    threshold: 0.2,
+    threshold: 0.05,
   });
   const { language } = useContext(LanguageContext);
   return (
@@ -36,14 +36,14 @@ export function AboutMe() {
       <h2
         ref={refTitle}
         className={`text-gradient text-center my-10 text-5xl font-lato
-          text-neutral-100 ${titleIsVisible ? "animate-fade-in-down" : "opacity-0"}`}
+          text-neutral-100 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${titleIsVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`}
       >
         {language === "spanish" ? "Acerca de mí" : "About me"}
       </h2>
       <article
         ref={refContainer}
         id="about-me-section"
-        className={`w-full max-w-4xl mx-auto px-5 flex justify-center ${containerIsVisible ? "animate-fade-in-up" : "opacity-0"}`}
+        className={`w-full max-w-4xl mx-auto px-5 flex justify-center transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${containerIsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
       >
         <div className="about-section w-full rounded-lg border border-solid border-neutral-400 flex font-lato bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-md overflow-hidden h-full">
           <section className="about-me-section">
@@ -103,7 +103,7 @@ export function AboutMe() {
       <AchievementsDesktop language={language} />
       {/* Boton  para subir al hero(top-section)*/}
       <section className="btn-container">
-        <a href="#top-section" className="btn font-jost">
+        <a href="#top-section" className="btn font-jost relative -top-20">
           {language === "spanish"
             ? "Ir a la sección principal"
             : "Go to the main section"}

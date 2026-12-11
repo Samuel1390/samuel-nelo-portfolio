@@ -7,13 +7,13 @@ import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import Card from "./Card";
 
 const SoftSkills = () => {
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.2 });
+  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
 
   const { language } = useContext(LanguageContext);
   return (
     <Card
       ref={ref}
-      className={`skill h-full flex flex-col justify-between ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
+      className={`skill h-full flex flex-col justify-between transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
     >
       <h2 className="subtitle">
         {language === "spanish"

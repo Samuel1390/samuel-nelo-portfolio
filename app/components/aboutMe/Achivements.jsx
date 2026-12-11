@@ -170,10 +170,10 @@ const AchievementsDesktop = ({ language }) => {
   return (
     <section
       ref={refAchievements}
-      className="w-full max-w-4xl mx-auto px-5 mt-8 relative overflow-hidden"
+      className="grid grid-cols-1 relative overflow-hidden"
     >
       {isDesktop && refAchievementsIsVisible ? (
-        <div className="relative w-full h-[380px] lg:h-[400px]">
+        <div className="relative w-full h-full">
           <AchievementsCanvas
             onClick={() => setCanvasActive(true)}
             onPointerLeave={async () =>
@@ -182,7 +182,7 @@ const AchievementsDesktop = ({ language }) => {
               }, 1000)
             }
           />
-          <div className="absolute z-50 right-0 max-w-[52%] text-white pointer-events-none top-4">
+          <div className="absolute z-50 right-0 max-w-[50%] text-white pointer-events-none top-20">
             <Achievements
               language={language}
               className={

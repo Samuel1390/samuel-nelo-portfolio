@@ -21,21 +21,30 @@ const AIWorkflow = {
 
 const AiWorkflow = ({ language }) => {
   const [numberOnHover, setNumberOnHover] = useState(null);
-  const [refContainer, containerIsVisible] = useIntersectionObserver({
-    threshold: 0.2,
+  const [refTitle, titleIsVisible] = useIntersectionObserver({
+    threshold: 0.05,
+  });
+  const [refAiCard, aiCardIsVisible] = useIntersectionObserver({
+    threshold: 0.05,
+  });
+  const [refProgrammerCard, programmerCardIsVisible] = useIntersectionObserver({
+    threshold: 0.05,
   });
   return (
-    <article
-      ref={refContainer}
-      className={`w-full max-w-4xl mx-auto text-white  relative z-30 ${containerIsVisible ? "animate-fade-in-up" : "opacity-0"}`}
-    >
-      <h2 className="text-2xl text-center text-neutral-50 my-10">
+    <article className="w-full max-w-4xl mx-auto text-white relative z-30">
+      <h2
+        ref={refTitle}
+        className={`text-2xl text-center text-neutral-50 my-10 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${titleIsVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`}
+      >
         {language === "spanish"
           ? "Cómo se integra la IA en mi flujo de trabajo"
           : "How AI is integrated into my workflow"}
       </h2>
       <div className="grid w-full mx-auto px-5 md:grid-cols-2 gap-10">
-        <div className="p-6 shadow-neutral-900/60 shadow-md relative bg-radial from-black to-gray-900 shadow-neutral-900/60 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
+        <div
+          ref={refAiCard}
+          className={`p-6 shadow-neutral-900/60 shadow-md relative bg-radial from-black to-gray-900 shadow-neutral-900/60 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${aiCardIsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+        >
           <Image
             className="absolute opacity-30 bottom-[-10%] left-[-10%] z-50 pointer-events-none"
             height={280}
@@ -69,7 +78,10 @@ const AiWorkflow = ({ language }) => {
               )}
           </div>
         </div>
-        <div className="bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-neutral-900/60 shadow-md relative p-6 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden">
+        <div
+          ref={refProgrammerCard}
+          className={`bg-radial from-black to-gray-900 shadow-neutral-900/60 shadow-neutral-900/60 shadow-md relative p-6 backdrop-blur-sm border rounded-lg border-neutral-400 overflow-hidden transition-[opacity,translate] duration-700 ease-out md:delay-100 motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${programmerCardIsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+        >
           <Image
             className="absolute opacity-30 bottom-[-10%] left-[-10%] z-50 pointer-events-none rounded-full"
             height={280}

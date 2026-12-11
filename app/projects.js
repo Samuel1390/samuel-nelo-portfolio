@@ -1,7 +1,7 @@
 const projects = [
   {
     title: "Kyle",
-    image: "/projects-imgs/kyle.webp",
+    image: "/projects-imgs/kyle.jpg",
     projectDescription:
       "Modelo de lenguaje autorregresivo en español de ~209M de parámetros construido desde cero en PyTorch con arquitectura estilo GPT-2 modernizada (SwiGLU, Pre-LayerNorm y FlashAttention), especializado en psicología humana sobre 200M de tokens. Proceso documentado en mi Instagram @samuel_nelo.py.",
     projectDescriptionEn:

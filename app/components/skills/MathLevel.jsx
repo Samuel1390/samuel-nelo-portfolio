@@ -3,11 +3,11 @@ import React from "react";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import Card from "./Card";
 const MathLevel = ({ language }) => {
-  const [ref, isVisible] = useIntersectionObserver();
+  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
   return (
     <Card
       ref={ref}
-      className={`skill row-span-2 p-6 ${isVisible ? "animate-fade-in-up" : "opacity-0"}`}
+      className={`skill row-span-2 p-6 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
     >
       <h2 className=" py-4 text-3xl font-bold">
         {language === "spanish" ? "Nivel de matemáticas" : "Math level"}

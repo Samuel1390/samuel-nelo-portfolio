@@ -10,12 +10,12 @@ import TechSkillsSphere from "./TechSkillsSphere";
 
 export function Skills() {
   const { language } = useContext(LanguageContext);
-  const [ref, isVisible] = useIntersectionObserver();
+  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
   return (
     <section id="skills-section" className="skills-section font-lato my-10">
       <h2
         ref={ref}
-        className={`text-gradient text-5xl text-center my-15 text-neutral-100 ${isVisible ? "animate-fade-in-down" : "opacity-0"}`}
+        className={`text-gradient text-5xl text-center my-15 text-neutral-100 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`}
       >
         {language === "spanish" ? "Habilidades" : "Skills"}
       </h2>

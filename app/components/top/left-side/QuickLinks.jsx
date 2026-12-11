@@ -22,9 +22,9 @@ const LINKS = [
     TITLE_ES: "Ver currículo",
     ICON: <ViewCvSvg />,
     HREF_EN:
-      "https://drive.google.com/file/d/11vXH46l0ayJ7my8SaQn-3zycEIDpPANd/view?usp=drive_link",
+      "https://drive.google.com/file/d/1MblQmMbLJn0w9Ka6injOxYqm4jggyQEd/view?usp=drivesdk",
     HREF_ES:
-      "https://drive.google.com/file/d/1hdhVSaf9RWm0Y7rLvjwb7n3KmPH78pgQ/view?usp=drive_link",
+      "https://drive.google.com/file/d/1HJqkT6J_BxuQJgyeZCSaimbudswnvxgo/view?usp=drivesdk",
   },
 ];
 
