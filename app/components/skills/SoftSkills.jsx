@@ -15,7 +15,7 @@ const SoftSkills = () => {
       ref={ref}
       className={`skill h-full flex flex-col justify-between transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
     >
-      <h2 className="subtitle">
+      <h2 className="text-xl font-bold py-2">
         {language === "spanish"
           ? "Todas las habilidades blandas"
           : "All Soft skills"}

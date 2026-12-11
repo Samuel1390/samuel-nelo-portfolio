@@ -6,9 +6,9 @@ const EnglishLevel = ({ language }) => {
   return (
     <Card
       ref={ref}
-      className={`skill h-full py-4 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+      className={`skill h-full transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
     >
-      <h2 className=" p-4  text-3xl font-bold">
+      <h2 className="py-2  text-xl font-bold">
         {language === "spanish"
           ? "Nivel de inglés (intermedio)"
           : "English level (intermediate)"}
